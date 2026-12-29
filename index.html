@@ -1,1 +1,122 @@
-<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>Feedback Hub</title> </head> <body> <h1>Feedback Hub</h1> <form> <label> Your name <input name="name" required> </label> <label> Email <input type="email" name="email" required> </label> <label> Your message <textarea name="message" rows="5" required></textarea> </label> <button type="submit">Submit</button> </form> </body> </html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e889b1">
+<title>Israa SHEIN Cart Viewer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff5f9;color:#392532}
+header{background:linear-gradient(135deg,#f5b4ce,#d86e9e);color:white;text-align:center;padding:30px 15px;border-radius:0 0 25px 25px}
+header h1{font-size:26px;margin:0}
+header p{margin:10px 0 0;font-size:14px}
+main{max-width:650px;margin:22px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:18px;margin-bottom:18px;box-shadow:0 5px 20px #d98bad22}
+h2{font-size:20px;margin-top:0;color:#b94f80}
+label{display:block;font-weight:bold;margin:17px 0 8px}
+input,select{width:100%;padding:14px;border:1px solid #ecc5d6;border-radius:10px;font-size:15px;background:#fff}
+button{width:100%;padding:15px;border:0;border-radius:11px;background:#d96b9d;color:white;font-size:16px;font-weight:bold;margin-top:18px}
+button:active{opacity:.8}
+.info{background:#fff0f5;padding:15px;border-radius:12px;line-height:1.6;font-size:14px}
+.item{border:1px solid #f0d5e1;padding:14px;border-radius:12px;margin-top:12px}
+.item p{margin:7px 0}
+.total{background:#fff0f5;padding:15px;border-radius:12px;margin-top:15px;line-height:1.8}
+footer{text-align:center;padding:20px;color:#a17d8e;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Israa SHEIN Cart Viewer</h1>
+<p>Your SHEIN cart details in one place ♡</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>My SHEIN Cart</h2>
+
+<label for="cartLink">SHEIN Cart Link</label>
+<input id="cartLink" type="url" placeholder="Paste your SHEIN cart link here">
+
+<label for="market">Select Market</label>
+<select id="market">
+<option value="Lebanon">Lebanon</option>
+<option value="UAE">UAE (Dubai)</option>
+<option value="Saudi Arabia">Saudi Arabia</option>
+</select>
+
+<button onclick="viewCart()">View My Cart</button>
+
+<div id="status" class="info" style="display:none;margin-top:16px"></div>
+</section>
+
+<section class="card">
+<h2>Cart Details</h2>
+
+<div id="items">
+<div class="item">
+<p><strong>Product Name:</strong> Not available</p>
+<p><strong>Image:</strong> Not available</p>
+<p><strong>Color:</strong> Not available</p>
+<p><strong>Size:</strong> Not available</p>
+<p><strong>Price:</strong> Not available</p>
+<p><strong>Weight:</strong> Not available</p>
+</div>
+</div>
+
+<div class="total">
+<strong>Currency:</strong> USD ($)<br>
+<strong>Selected Market:</strong> <span id="selectedMarket">Lebanon</span><br>
+<strong>Total Items:</strong> Not available<br>
+<strong>Total Price:</strong> Not available<br>
+<strong>Total Weight:</strong> Not available
+</div>
+</section>
+
+<section class="card">
+<h2>Important Information</h2>
+<div class="info">
+Automatic SHEIN cart reading is not connected yet. Product information, prices, colors, sizes and weights require a working data connection. Unavailable values will not be estimated or invented.
+</div>
+</section>
+
+</main>
+
+<footer>
+Made with ♡ for Israa
+</footer>
+
+<script>
+function viewCart(){
+const link=document.getElementById("cartLink").value.trim();
+const market=document.getElementById("market").value;
+const status=document.getElementById("status");
+
+document.getElementById("selectedMarket").textContent=market;
+status.style.display="block";
+
+if(!link){
+status.textContent="Please paste your SHEIN cart link.";
+return;
+}
+
+try{
+const url=new URL(link);
+if(url.protocol!=="https:"){
+status.textContent="Please enter a valid HTTPS link.";
+return;
+}
+}catch(error){
+status.textContent="Please enter a valid SHEIN cart link.";
+return;
+}
+
+status.textContent="The cart link was entered successfully. Automatic SHEIN product extraction requires a connected backend service.";
+}
+</script>
+
+</body>
+</html>
